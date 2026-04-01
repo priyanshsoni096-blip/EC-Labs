@@ -40,8 +40,8 @@ function ConvergenceChart({ data, color = '#000000', label = '' }) {
     ctx.clearRect(0, 0, W, H);
 
     // Grid lines
-    ctx.strokeStyle = '#e5e7eb';
-    ctx.lineWidth = 0.5;
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) {
       const y = pad.top + ((H - pad.top - pad.bottom) * i) / 4;
       ctx.beginPath();
@@ -83,8 +83,8 @@ function ConvergenceChart({ data, color = '#000000', label = '' }) {
     ctx.restore();
 
     // Title
-    ctx.fillStyle = '#111827';
-    ctx.font = '11px Inter, sans-serif';
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '600 11px Inter, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(label, pad.left, 16);
 
@@ -161,7 +161,7 @@ function GraphVis({ tour, nCities }) {
     ctx.clearRect(0, 0, W, H);
 
     // Draw all edges light
-    ctx.strokeStyle = '#e5e7eb';
+    ctx.strokeStyle = '#f1f5f9';
     ctx.lineWidth = 1;
     for (let i = 0; i < nCities; i++) {
       for (let j = i + 1; j < nCities; j++) {
@@ -176,7 +176,7 @@ function GraphVis({ tour, nCities }) {
     ctx.strokeStyle = '#000000';
     ctx.lineWidth = 2.5;
     ctx.shadowColor = 'rgba(0,0,0,0.1)';
-    ctx.shadowBlur = 4;
+    ctx.shadowBlur = 8;
     for (let i = 0; i < tour.length - 1; i++) {
       const from = positions[tour[i]];
       const to = positions[tour[i + 1]];
@@ -210,14 +210,16 @@ function GraphVis({ tour, nCities }) {
     // Draw nodes
     for (let i = 0; i < nCities; i++) {
       const { x, y } = positions[i];
-      // Glow
+      // Node circle
+      ctx.beginPath();
+      ctx.arc(x, y, 16, 0, 2 * Math.PI);
       ctx.fillStyle = '#ffffff';
       ctx.fill();
       ctx.strokeStyle = i === tour[0] ? '#10b981' : '#000000';
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.fillStyle = i === tour[0] ? '#10b981' : '#111827';
+      ctx.fillStyle = i === tour[0] ? '#10b981' : '#0f172a';
       ctx.font = '600 12px JetBrains Mono, monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -259,7 +261,7 @@ function ComparisonChart({ asData, mmasData }) {
     ctx.clearRect(0, 0, W, H);
 
     // Grid
-    ctx.strokeStyle = '#e5e7eb';
+    ctx.strokeStyle = '#e2e8f0';
     ctx.lineWidth = 0.5;
     for (let i = 0; i <= 4; i++) {
       const y = pad.top + ((H - pad.top - pad.bottom) * i) / 4;
@@ -270,7 +272,7 @@ function ComparisonChart({ asData, mmasData }) {
     }
 
     // Y labels
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = '#8888a0';
     ctx.font = '10px JetBrains Mono, monospace';
     ctx.textAlign = 'right';
     for (let i = 0; i <= 4; i++) {
@@ -310,20 +312,20 @@ function ComparisonChart({ asData, mmasData }) {
     };
 
     drawLine(asData, '#000000');
-    drawLine(mmasData, '#10b981');
+    drawLine(mmasData, '#22c55e');
 
     // Legend
     const lx = pad.left + 10;
     ctx.fillStyle = '#000000';
     ctx.fillRect(lx, 8, 12, 3);
-    ctx.fillStyle = '#111827';
-    ctx.font = '10px Inter, sans-serif';
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '500 10px Inter, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('AS', lx + 17, 13);
 
-    ctx.fillStyle = '#10b981';
+    ctx.fillStyle = '#22c55e';
     ctx.fillRect(lx + 45, 8, 12, 3);
-    ctx.fillStyle = '#111827';
+    ctx.fillStyle = '#0f172a';
     ctx.fillText('MMAS', lx + 62, 13);
   }, [asData, mmasData]);
 
@@ -648,7 +650,7 @@ export default function App() {
 
         {/* ─── MMAS Results ────── */}
         {tab === 'mmas' && mmasResult && (
-          <ResultPanel result={mmasResult} color="#10b981" />
+          <ResultPanel result={mmasResult} color="#22c55e" />
         )}
 
         {/* ─── Compare Results ────── */}
